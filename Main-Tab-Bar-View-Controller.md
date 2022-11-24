@@ -24,3 +24,49 @@ This is the first method called in `UISceneSession` life cycle. This method will
         window?.rootViewController = MainTabBarViewController() // Provide the content view for the window
         window?.makeKeyAndVisible() // Shows the window infront of all the other windows and makes it the key window.
 ```
+# UITabBarController
+
+Create a dimmed tab bar at bottom of the window to navigate to different windows
+****
+1. Initiate UINavigationController instance of each navigated view controller
+2. Set up features for bar items
+
+``` swift
+import UIKit
+
+class MainTabBarViewController: UITabBarController {
+    var vcArr:[UINavigationController] = []
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        // Do any additional setup after loading the view.
+        
+        let vc1 = UINavigationController(rootViewController: HomeViewController())
+        let vc2 = UINavigationController(rootViewController: UpcomingViewController())
+        let vc3 = UINavigationController(rootViewController: SearchViewController())
+        let vc4 = UINavigationController(rootViewController: DownloadViewController())
+        
+        setBarItem(vc: vc1, img: UIImage(systemName: "house"), title: "Home")
+        setBarItem(vc: vc2, img: UIImage(systemName: "play.circle"), title: "Coming Soon")
+        setBarItem(vc: vc3, img: UIImage(systemName: "magnifyingglass"), title: "Top Search")
+        setBarItem(vc: vc4, img: UIImage(systemName: "arrow.down.to.line"), title: "Downloads")
+        
+        setViewControllers(self.vcArr, animated: true)
+    }
+
+    /// Set up bar items and add their connected view controllers to the tab bar
+    open func setBarItem(vc:UINavigationController, img: UIImage?, title:String?){
+        if let barImg = img{
+            vc.tabBarItem.image = barImg
+        }
+        vc.title = title ?? ""
+        if !vcArr.contains(vc){
+            self.vcArr.append(vc)
+            
+        }
+        
+        
+    }
+
+}
+```
