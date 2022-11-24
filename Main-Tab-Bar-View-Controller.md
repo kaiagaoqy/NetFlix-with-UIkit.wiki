@@ -18,7 +18,7 @@ From iOS 13 and later, sceneDelegate separates `UIWindow` relative methods and `
 ### scene(_:willConnectTo:options:)
 This is the first method called in `UISceneSession` life cycle. This method will create a new `UIWindow`, sets the root view controller, and makes this window the key window to be displayed.
 ``` swift
- guard let windowScene = (scene as? UIWindowScene) else { return }
+        guard let windowScene = (scene as? UIWindowScene) else { return }
         window = UIWindow(frame: windowScene.coordinateSpace.bounds) // Initiate a window
         window?.windowScene = windowScene // Move this window to specific scene
         window?.rootViewController = MainTabBarViewController() // Provide the content view for the window
